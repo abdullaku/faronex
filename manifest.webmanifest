@@ -1,0 +1,15 @@
+{
+  "name": "ئاڵوگۆڕ — دینار و دۆلار",
+  "short_name": "ئاڵوگۆڕ",
+  "description": "حاسیبەی گۆڕینی دینار و دۆلار بە کوردی",
+  "lang": "ckb",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14513a",
+  "theme_color": "#14513a",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

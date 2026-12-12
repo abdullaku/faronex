@@ -61,6 +61,19 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   .tabs::-webkit-scrollbar{display:none}
   .tabs a{flex:none;flex-direction:column;justify-content:flex-start;gap:5px;width:96px;padding:8px 6px;scroll-snap-align:start;font-size:12.5px;line-height:1.3;text-align:center;white-space:normal}
 }
+.tabs .cd{display:none;margin-inline-start:auto;font-size:12px;color:var(--mute);direction:ltr;font-weight:600}
+.tabs a[aria-current=page] .cd{color:#f6e7b5}
+@media(min-width:1024px){
+  .wrap{max-width:1260px}
+  .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+  .tabs{flex-direction:column;flex-wrap:nowrap;gap:4px;margin:0;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px}
+  .tabs a{border:0;border-radius:12px;min-height:46px;padding:6px 12px;background:transparent}
+  .tabs a:hover{background:var(--bg)}
+  .tabs a[aria-current=page]{background:var(--green)}
+  .tabs .cd{display:inline}
+  .main .grid{gap:22px}
+  .main .note{margin-top:18px}
+}
 .ttl{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:clamp(20px,4vw,26px);font-weight:800}
 .ttl .flag svg{width:42px;height:28px}
 .send{position:relative;z-index:1;font:600 14px "Noto Kufi Arabic",Tahoma,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
@@ -78,9 +91,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div class="head"><img src="icon.svg" alt="" width="56" height="56"><h1>ئاڵوگۆڕ</h1></div>
   <p class="sub" id="sub">حاسیبەی دینار و دۆلار — نرخی ئەمڕۆ بنووسە، پاشان بڕەکە — ئەنجام ڕاستەوخۆ دەردەکەوێت.</p>
 
+  <div class="layout">
   <nav class="tabs" id="tabs" aria-label="دراوەکان"></nav>
 
+  <main class="main">
   <div id="viewIqd">
+    <div class="ttl"><span class="flag" id="iqdFlag"></span><span>دیناری عێراقی ← دۆلار</span></div>
 
   <div class="grid">
     <div class="card">
@@ -151,6 +167,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </div>
 
   <p class="note">ئەم پەڕەیە نرخ لە ئینتەرنێتەوە ناهێنێت؛ هەموو ژمارەکان لەو نرخەوە دێن کە خۆت دەینووسیت.</p>
+  </main>
+  </div>
 </div>
 
 <script>
@@ -269,7 +287,8 @@ const FLAG={
   CAD:svg('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#D80621"/><rect x="22.5" width="7.5" height="20" fill="#D80621"/><polygon fill="#D80621" points="15,3.5 16.2,5.8 17.6,5.2 17.1,8.2 19.3,6.6 19.8,7.8 21.5,7.4 20.9,9.4 21.8,9.9 18.4,12.6 18.8,13.8 15.4,13.4 15.4,16.3 14.6,16.3 14.6,13.4 11.2,13.8 11.6,12.6 8.2,9.9 9.1,9.4 8.5,7.4 10.2,7.8 10.7,6.6 12.9,8.2 12.4,5.2 13.8,5.8"/>'),
   AUD:svg('<rect width="30" height="20" fill="#012169"/><svg width="15" height="10" viewBox="0 0 60 30" preserveAspectRatio="none">'+uj+'</svg><g fill="#fff">'+star(7.5,15,2.2,7)+star(22.5,16.5,1.2,7)+star(19,9,1.2,7)+star(22.5,3.5,1.2,7)+star(26,8,1.2,7)+star(24.2,11,.7)+'</g>')
 };
-const fl=c=>`<span class="flag">${c==='IQD'?FLAG.IQ+FLAG.US:FLAG[c]}</span>`;
+const fl=c=>`<span class="flag">${FLAG[c==='IQD'?'IQ':c]}</span>`;
+$('iqdFlag').innerHTML=FLAG.IQ;
 
 /* strong: نرخ = چەند دۆلار بۆ ١٠٠ دانە · ئەوانی تر: نرخ = چەند دانە بۆ ١٠٠ دۆلار (وەک نرخی دینار) */
 const CUR=[
@@ -289,7 +308,7 @@ const CUR=[
 const short=v=>v>=1e6?(v/1e6)+' ملیۆن':fmt(v);
 const subIqd=$('sub').textContent;
 
-$('tabs').innerHTML=`<a href="#IQD">${fl('IQD')}<span>دینار و دۆلار</span></a>`+CUR.map(x=>`<a href="#${x.c}">${fl(x.c)}<span>${x.n}</span></a>`).join('');
+$('tabs').innerHTML=`<a href="#IQD">${fl('IQD')}<span class="nm">دیناری عێراقی</span><span class="cd">IQD</span></a>`+CUR.map(x=>`<a href="#${x.c}">${fl(x.c)}<span class="nm">${x.n}</span><span class="cd">${x.c==='IRT'?'IRR':x.c}</span></a>`).join('');
 
 let cur=null,lastUsd=0;
 function route(){

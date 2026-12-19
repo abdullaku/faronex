@@ -226,7 +226,11 @@ const $=id=>document.getElementById(id);
 const norm=s=>String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٫]/g,'.').replace(/[^\d.]/g,'');
 const num=s=>{const v=parseFloat(norm(s));return isFinite(v)?v:0};
 const fmt=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const fmtUsd=v=>fmt(v,Math.abs(v)%1?2:0);
+/* حیسابی ورد: هەموو ژمارەکان وەک سەدیەکی تەواو (BigInt) — هیچ هەڵەی خڕکردنەوەی کۆمپیوتەر نییە */
+const H=s=>{const t=norm(s);if(!t)return 0n;const[a,b='']=t.split('.');return BigInt(a||'0')*100n+BigInt((b+'00').slice(0,2))};
+const divR=(n,d)=>(n*2n+d)/(2n*d); /* خڕکردنەوەی ستاندارد: ٠٫٥ و سەرەوە بۆ سەرەوە */
+const fmtC=c=>{const i=c/100n,f=c%100n;return BigInt(i).toLocaleString('en-US')+(f?'.'+String(f).padStart(2,'0'):'')};
+const wordsC=(c,u)=>{const i=Number(c/100n),f=c%100n;return (i?words(i)+' ':'0 ')+u+(f?' و '+f+' سەنت':'')};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 function live(el){
@@ -263,11 +267,12 @@ function setMode(m){
 function calc(){
   const rate=num($('rate').value),amt=num($('amt').value);
   const per=rate/100;
-  $('one').textContent=rate?fmt(per,per%1?2:0):'—';
-  $('mil').textContent=rate?fmtUsd(1e6/per):'—';
+  $('one').textContent=rate?per.toLocaleString('en-US',{maximumFractionDigits:4}):'—';
+  const R=H($('rate').value),A=H($('amt').value);
+  $('mil').textContent=R?fmtC(divR(1000000000000n,R)):'—';
   if(!rate||!amt){$('out').textContent='—';$('words').textContent='';return}
-  if(mode==='usd'){const r=Math.round(amt*per);$('out').textContent=fmt(r);$('words').textContent=words(r)+' دینار'}
-  else{const r=amt/per;$('out').textContent=fmtUsd(r);$('words').textContent=words(Math.round(amt))+' دینار'}
+  if(mode==='usd'){const r=divR(A*R,1000000n);$('out').textContent=BigInt(r).toLocaleString('en-US');$('words').textContent=(r?words(Number(r)):'0')+' دینار'}
+  else{const c=divR(A*10000n,R);$('out').textContent=fmtC(c);$('words').textContent=wordsC(c,'دۆلار')}
 }
 
 ['rate','amt'].forEach(id=>live($(id)));
@@ -294,7 +299,11 @@ const $=id=>document.getElementById(id);
 const norm=s=>String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٫]/g,'.').replace(/[^\d.]/g,'');
 const num=s=>{const v=parseFloat(norm(s));return isFinite(v)?v:0};
 const fmt=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-const fmtUsd=v=>fmt(v,Math.abs(v)%1?2:0);
+/* حیسابی ورد: هەموو ژمارەکان وەک سەدیەکی تەواو (BigInt) — هیچ هەڵەی خڕکردنەوەی کۆمپیوتەر نییە */
+const H=s=>{const t=norm(s);if(!t)return 0n;const[a,b='']=t.split('.');return BigInt(a||'0')*100n+BigInt((b+'00').slice(0,2))};
+const divR=(n,d)=>(n*2n+d)/(2n*d); /* خڕکردنەوەی ستاندارد: ٠٫٥ و سەرەوە بۆ سەرەوە */
+const fmtC=c=>{const i=c/100n,f=c%100n;return BigInt(i).toLocaleString('en-US')+(f?'.'+String(f).padStart(2,'0'):'')};
+const wordsC=(c,u)=>{const i=Number(c/100n),f=c%100n;return (i?words(i)+' ':'0 ')+u+(f?' و '+f+' سەنت':'')};
 const fmtR=v=>v>=100?fmt(v,v%1?2:0):fmt(v,v>=1?3:4).replace(/\.?0+$/,'');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const show=v=>{if(!v)return '';const[a,b]=v.split('.');return Number(a||0).toLocaleString('en-US')+(b!==undefined?'.'+b:'')};
@@ -337,9 +346,9 @@ const CUR=[
 const short=v=>v>=1e6?(v/1e6)+' ملیۆن':fmt(v);
 const subIqd=$('sub').textContent;
 
-$('tabs').innerHTML=`<a href="#IQD">${fl('IQD')}<span class="nm">دیناری عێراقی</span><span class="cd">IQD</span></a>`+CUR.map(x=>`<a href="#${x.c}">${fl(x.c)}<span class="nm">${x.n}</span><span class="cd">${x.c==='IRT'?'IRR':x.c}</span></a>`).join('');
+$('tabs').innerHTML=`<a href="#IQD">${fl('IQD')}<span class="nm">دیناری عێراقی</span><span class="cd">IQD</span></a>`+CUR.map(x=>`<a href="#${x.c}">${fl(x.c)}<span class="nm">${x.n}</span><span class="cd">${x.c}</span></a>`).join('');
 
-let cur=null,lastUsd=0,lastOut=0,fxMode=store.get('fx_mode')==='usd'?'usd':'cur';
+let cur=null,lastUsd=0n,lastOut=0n,fxMode=store.get('fx_mode')==='usd'?'usd':'cur';
 const usdChips=[100,500,1000,5000,10000];
 function setFxMode(m,keep){
   fxMode=m;store.set('fx_mode',m);
@@ -379,17 +388,14 @@ function calc(){
   const r=num($('fxRate').value),amt=num($('fxAmt').value);
   const usd1=r?(cur.strong?r/100:100/r):0;
   $('fxEq').innerHTML=r?`١ ${cur.u} = <b>${fmtR(usd1)}</b> دۆلار · ١ دۆلار = <b>${fmtR(1/usd1)}</b> ${cur.u}`:'—';
-  if(!r||!amt){lastUsd=0;lastOut=0;$('fxOut').textContent='—';$('fxWords').textContent='';return}
-  if(fxMode==='cur'){
-    lastUsd=Math.round(amt*usd1*100)/100;lastOut=lastUsd;
-    $('fxOut').textContent=fmtUsd(lastUsd);
-    $('fxWords').textContent=words(Math.round(lastUsd))+' دۆلار';
-  }else{
-    lastUsd=amt;
-    lastOut=Math.round(amt/usd1*100)/100;
-    $('fxOut').textContent=fmtUsd(lastOut);
-    $('fxWords').textContent=words(Math.round(lastOut))+' '+cur.u;
-  }
+  if(!r||!amt){lastUsd=0n;lastOut=0n;$('fxOut').textContent='—';$('fxWords').textContent='';return}
+  const R=H($('fxRate').value),A=H($('fxAmt').value);
+  /* بەهێز (یۆرۆ، پاوەند…): نرخ = دۆلار بۆ ١٠٠ دانە · لاواز: نرخ = دانە بۆ ١٠٠ دۆلار */
+  const toUsd=fxMode==='cur',mul=cur.strong?toUsd:!toUsd;
+  lastOut=mul?divR(A*R,10000n):divR(A*10000n,R); /* بە سەنت */
+  lastUsd=toUsd?lastOut:A;
+  $('fxOut').textContent=fmtC(lastOut);
+  $('fxWords').textContent=toUsd?wordsC(lastOut,'دۆلار'):(lastOut/100n?words(Number(lastOut/100n)):'0')+' '+cur.u+(lastOut%100n?' و 0.'+String(lastOut%100n).padStart(2,'0'):'');
 }
 ['fxRate','fxAmt'].forEach(id=>live($(id)));
 $('fxRate').addEventListener('input',()=>{if(cur)store.set('fx_'+cur.c+'_rate',norm($('fxRate').value));calc()});
@@ -399,14 +405,14 @@ $('fxMUsd').addEventListener('click',()=>setFxMode('usd'));
 $('fxChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fxAmt').value=fmt(+b.dataset.v);calc()});
 $('fxCopy').addEventListener('click',async()=>{
   if(!lastOut)return;
-  const pair=fxMode==='cur'?`${$('fxAmt').value} ${cur.u} = ${fmtUsd(lastOut)} $`:`${$('fxAmt').value} $ = ${fmtUsd(lastOut)} ${cur.u}`;
+  const pair=fxMode==='cur'?`${$('fxAmt').value} ${cur.u} = ${fmtC(lastOut)} $`:`${$('fxAmt').value} $ = ${fmtC(lastOut)} ${cur.u}`;
   const txt=`${pair} (نرخ: ${$('fxRate').value} ${cur.strong?'$ بۆ 100 '+cur.u:cur.u+' بۆ 100$'})`;
   try{await navigator.clipboard.writeText(txt);$('fxCopy').textContent='لەبەرگیرایەوە ✓'}catch(e){$('fxCopy').textContent='نەتوانرا لەبەربگیرێتەوە'}
   setTimeout(()=>$('fxCopy').textContent='لەبەرگرتنەوەی ئەنجام',1600);
 });
 $('fxSend').addEventListener('click',()=>{
   if(!lastUsd)return;
-  const v=fmtUsd(lastUsd);
+  const v=fmtC(lastUsd);
   location.hash='#IQD';
   const m=$('mUsd');if(m.getAttribute('aria-pressed')!=='true')m.click();
   const a=$('amt');a.value=v;a.dispatchEvent(new Event('input'));a.focus({preventScroll:true});

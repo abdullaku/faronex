@@ -182,6 +182,10 @@ button:focus-visible,.tabs a:focus-visible{outline-color:var(--y)}
           <div class="inp"><input id="fxRate" inputmode="decimal" autocomplete="off" placeholder="0"><span id="fxRateUnit"></span></div>
           <p class="hint" id="fxHint"></p>
         </div>
+        <div class="seg" role="group" aria-label="ئاراستەی گۆڕین">
+          <button id="fxMCur" aria-pressed="true"></button>
+          <button id="fxMUsd" aria-pressed="false"></button>
+        </div>
         <div class="field">
           <label for="fxAmt" id="fxAmtLbl">بڕی دراو</label>
           <div class="inp"><input id="fxAmt" inputmode="decimal" autocomplete="off" placeholder="0"><span id="fxAmtCur"></span></div>
@@ -189,8 +193,8 @@ button:focus-visible,.tabs a:focus-visible{outline-color:var(--y)}
         </div>
       </div>
       <div class="slip" aria-live="polite">
-        <div class="lbl">دەکاتە بە دۆلار</div>
-        <div class="big"><span id="fxOut">—</span><span class="cur">USD</span></div>
+        <div class="lbl" id="fxOutLbl">دەکاتە بە دۆلار</div>
+        <div class="big"><span id="fxOut">—</span><span class="cur" id="fxOutCur">USD</span></div>
         <div class="words" id="fxWords"></div>
         <div class="eq" id="fxEq">—</div>
         <div class="btns">
@@ -203,7 +207,8 @@ button:focus-visible,.tabs a:focus-visible{outline-color:var(--y)}
       <summary>فێرکاری — چۆن کار دەکات؟</summary>
       <ol>
         <li>نرخی ئەمڕۆی دراوەکە بەرامبەر دۆلار بنووسە.</li>
-        <li>بڕی دراوەکە بنووسە — ئەنجامەکە ڕاستەوخۆ بە دۆلار دەردەکەوێت.</li>
+        <li>ئاراستەکە هەڵبژێرە: دراوەکە ← دۆلار، یان دۆلار ← دراوەکە.</li>
+        <li>بڕەکە بنووسە — ئەنجامەکە ڕاستەوخۆ دەردەکەوێت.</li>
         <li>ئەگەر پارەکە بە دینار دەدرێت، «بیگۆڕە بۆ دینار» دابگرە؛ دۆلارەکە دەچێتە پەڕەی دینار و دۆلار.</li>
       </ol>
       <div class="ex"><b>نموونە:</b> کەسێک ٣٠٠ ڕیالی دەوێت. نرخ: ١٠٠ دۆلار = ٣٧٥ ڕیال. ئەنجام: <b>٨٠ دۆلار</b>. پاشان «بیگۆڕە بۆ دینار» → ٨٠ دۆلار بە نرخی دیناری ئەمڕۆ.</div>
@@ -334,7 +339,21 @@ const subIqd=$('sub').textContent;
 
 $('tabs').innerHTML=`<a href="#IQD">${fl('IQD')}<span class="nm">دیناری عێراقی</span><span class="cd">IQD</span></a>`+CUR.map(x=>`<a href="#${x.c}">${fl(x.c)}<span class="nm">${x.n}</span><span class="cd">${x.c==='IRT'?'IRR':x.c}</span></a>`).join('');
 
-let cur=null,lastUsd=0;
+let cur=null,lastUsd=0,lastOut=0,fxMode=store.get('fx_mode')==='usd'?'usd':'cur';
+const usdChips=[100,500,1000,5000,10000];
+function setFxMode(m,keep){
+  fxMode=m;store.set('fx_mode',m);
+  $('fxMCur').setAttribute('aria-pressed',m==='cur');$('fxMUsd').setAttribute('aria-pressed',m==='usd');
+  if(!cur)return;
+  const toUsd=m==='cur';
+  $('fxAmtLbl').textContent=toUsd?'بڕی '+cur.n:'بڕی دۆلار';
+  $('fxAmtCur').textContent=toUsd?cur.u:'$';
+  $('fxOutLbl').textContent=toUsd?'دەکاتە بە دۆلار':'دەکاتە بە '+cur.u;
+  $('fxOutCur').textContent=toUsd?'USD':(cur.c==='IRT'?'IRT':cur.c);
+  $('fxChips').innerHTML=(toUsd?cur.chips:usdChips).map(v=>`<button data-v="${v}">${toUsd?short(v):'$'+fmt(v)}</button>`).join('');
+  if(!keep)$('fxAmt').value='';
+  calc();
+}
 function route(){
   const code=(location.hash||'').slice(1).toUpperCase();
   cur=CUR.find(x=>x.c===code)||null;
@@ -343,17 +362,16 @@ function route(){
   $('viewIqd').hidden=!!cur;$('viewFx').hidden=!cur;
   if(!cur){$('sub').textContent=subIqd;document.title='ئاڵوگۆڕ — دینار و دۆلار';return}
   document.title='ئاڵوگۆڕ — '+cur.n+' و دۆلار';
-  $('sub').textContent=`حاسیبەی ${cur.n} و دۆلار — نرخی ئەمڕۆ بنووسە، پاشان بڕەکە — ئەنجام ڕاستەوخۆ بە دۆلار دەردەکەوێت.`;
+  $('sub').textContent=`حاسیبەی ${cur.n} و دۆلار — نرخی ئەمڕۆ بنووسە، پاشان بڕەکە — ئەنجام ڕاستەوخۆ دەردەکەوێت.`;
   $('fxFlag').innerHTML=FLAG[cur.c];
   $('fxTitle').textContent=cur.n+' ← دۆلار';
   $('fxRateLbl').textContent=cur.strong?`نرخی ١٠٠ ${cur.u} بە دۆلار`:`نرخی ١٠٠ دۆلار بە ${cur.u}`;
   $('fxRateUnit').textContent=cur.strong?`$ / ١٠٠ ${cur.u}`:`${cur.u} / $100`;
   $('fxHint').textContent='نرخی بازاڕی ئەمڕۆ بنووسە. نرخی هەر دراوێک بە جیا لەسەر ئەم ئامێرە دەمێنێتەوە.';
   $('fxRate').value=show(store.get('fx_'+cur.c+'_rate')||store.get('fx_'+cur.c+'_sell')||'');
-  $('fxAmtLbl').textContent='بڕی '+cur.n;
-  $('fxAmtCur').textContent=cur.u;
-  $('fxChips').innerHTML=cur.chips.map(v=>`<button data-v="${v}">${short(v)}</button>`).join('');
-  $('fxAmt').value='';calc();
+  $('fxMCur').textContent=cur.u+' ← دۆلار';
+  $('fxMUsd').textContent='دۆلار ← '+cur.u;
+  setFxMode(fxMode);
   window.scrollTo(0,0);
 }
 function calc(){
@@ -361,18 +379,28 @@ function calc(){
   const r=num($('fxRate').value),amt=num($('fxAmt').value);
   const usd1=r?(cur.strong?r/100:100/r):0;
   $('fxEq').innerHTML=r?`١ ${cur.u} = <b>${fmtR(usd1)}</b> دۆلار · ١ دۆلار = <b>${fmtR(1/usd1)}</b> ${cur.u}`:'—';
-  if(!r||!amt){lastUsd=0;$('fxOut').textContent='—';$('fxWords').textContent='';return}
-  lastUsd=Math.round(amt*usd1*100)/100;
-  $('fxOut').textContent=fmtUsd(lastUsd);
-  $('fxWords').textContent=words(Math.round(lastUsd))+' دۆلار';
+  if(!r||!amt){lastUsd=0;lastOut=0;$('fxOut').textContent='—';$('fxWords').textContent='';return}
+  if(fxMode==='cur'){
+    lastUsd=Math.round(amt*usd1*100)/100;lastOut=lastUsd;
+    $('fxOut').textContent=fmtUsd(lastUsd);
+    $('fxWords').textContent=words(Math.round(lastUsd))+' دۆلار';
+  }else{
+    lastUsd=amt;
+    lastOut=Math.round(amt/usd1*100)/100;
+    $('fxOut').textContent=fmtUsd(lastOut);
+    $('fxWords').textContent=words(Math.round(lastOut))+' '+cur.u;
+  }
 }
 ['fxRate','fxAmt'].forEach(id=>live($(id)));
 $('fxRate').addEventListener('input',()=>{if(cur)store.set('fx_'+cur.c+'_rate',norm($('fxRate').value));calc()});
 $('fxAmt').addEventListener('input',calc);
+$('fxMCur').addEventListener('click',()=>setFxMode('cur'));
+$('fxMUsd').addEventListener('click',()=>setFxMode('usd'));
 $('fxChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fxAmt').value=fmt(+b.dataset.v);calc()});
 $('fxCopy').addEventListener('click',async()=>{
-  if(!lastUsd)return;
-  const txt=`${$('fxAmt').value} ${cur.u} = ${fmtUsd(lastUsd)} $ (نرخ: ${$('fxRate').value} ${cur.strong?'$ بۆ 100 '+cur.u:cur.u+' بۆ 100$'})`;
+  if(!lastOut)return;
+  const pair=fxMode==='cur'?`${$('fxAmt').value} ${cur.u} = ${fmtUsd(lastOut)} $`:`${$('fxAmt').value} $ = ${fmtUsd(lastOut)} ${cur.u}`;
+  const txt=`${pair} (نرخ: ${$('fxRate').value} ${cur.strong?'$ بۆ 100 '+cur.u:cur.u+' بۆ 100$'})`;
   try{await navigator.clipboard.writeText(txt);$('fxCopy').textContent='لەبەرگیرایەوە ✓'}catch(e){$('fxCopy').textContent='نەتوانرا لەبەربگیرێتەوە'}
   setTimeout(()=>$('fxCopy').textContent='لەبەرگرتنەوەی ئەنجام',1600);
 });

@@ -6,7 +6,7 @@
 <title>ئاڵوگۆڕ — دینار و دۆلار</title>
 <meta name="theme-color" content="#111111">
 <meta name="description" content="حاسیبەی گۆڕینی دینار و دۆلار بە کوردی">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="ar")document.documentElement.lang="ar";}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="logo-192.png">
@@ -128,31 +128,36 @@ button:focus-visible,.tabs a:focus-visible{outline-color:var(--y)}
   .main .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media(max-width:480px){.theme span{display:none}.theme{padding:0 12px}}
+/* دوگمەی زمان */
+.head .lang{margin-inline-start:auto}
+.head .lang+.theme{margin-inline-start:0}
+.theme span.keep{display:inline}
+@media(max-width:380px){.head{gap:8px}.head img{width:46px;height:46px}.theme{padding:0 10px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="head"><img src="logo-192.png" alt="" width="56" height="56"><h1>ئاڵوگۆڕ</h1><button class="theme" id="theme" type="button" aria-label="گۆڕینی ڕەنگ"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="themeLbl">تاریک</span></button></div>
+  <div class="head"><img src="logo-192.png" alt="" width="56" height="56"><h1>ئاڵوگۆڕ</h1><button class="theme lang" id="lang" type="button" aria-label="التبديل إلى العربية"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="keep" id="langLbl">عربي</span></button><button class="theme" id="theme" type="button" data-ta="themeAria" aria-label="گۆڕینی ڕەنگ"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span id="themeLbl">تاریک</span></button></div>
   <p class="sub" id="sub">حاسیبەی دینار و دۆلار — نرخی ئەمڕۆ بنووسە، پاشان بڕەکە — ئەنجام ڕاستەوخۆ دەردەکەوێت.</p>
 
   <div class="layout">
-  <nav class="tabs" id="tabs" aria-label="دراوەکان"></nav>
+  <nav class="tabs" id="tabs" data-ta="tabsAria" aria-label="دراوەکان"></nav>
 
   <main class="main">
   <div id="viewIqd">
-    <div class="ttl"><span class="flag" id="iqdFlag"></span><span>دیناری عێراقی ← دۆلار</span></div>
+    <div class="ttl"><span class="flag" id="iqdFlag"></span><span data-t="iqdTitle">دیناری عێراقی ← دۆلار</span></div>
 
   <div class="grid">
     <div class="card">
       <div class="field">
-        <label for="rate">نرخی ١٠٠ دۆلار بە دینار</label>
-        <div class="inp"><input id="rate" inputmode="decimal" autocomplete="off"><span>دینار / $100</span></div>
-        <p class="hint" id="rateHint">نرخی بازاڕی ئەمڕۆ بنووسە (بۆ نموونە ١٤٢٬٥٠٠). نرخەکە لەسەر ئەم ئامێرە دەمێنێتەوە.</p>
+        <label for="rate" data-t="rateLbl">نرخی ١٠٠ دۆلار بە دینار</label>
+        <div class="inp"><input id="rate" inputmode="decimal" autocomplete="off"><span data-t="rateUnit">دینار / $100</span></div>
+        <p class="hint" id="rateHint" data-t="rateHint">نرخی بازاڕی ئەمڕۆ بنووسە (بۆ نموونە ١٤٢٬٥٠٠). نرخەکە لەسەر ئەم ئامێرە دەمێنێتەوە.</p>
       </div>
 
-      <div class="seg" role="group" aria-label="ئاراستەی گۆڕین">
-        <button id="mUsd" aria-pressed="true">دۆلار ← دینار</button>
-        <button id="mIqd" aria-pressed="false">دینار ← دۆلار</button>
+      <div class="seg" role="group" data-ta="segAria" aria-label="ئاراستەی گۆڕین">
+        <button id="mUsd" aria-pressed="true" data-t="mUsd">دۆلار ← دینار</button>
+        <button id="mIqd" aria-pressed="false" data-t="mIqd">دینار ← دۆلار</button>
       </div>
 
       <div class="field">
@@ -166,8 +171,8 @@ button:focus-visible,.tabs a:focus-visible{outline-color:var(--y)}
       <div class="lbl" id="outLbl">دەکاتە بە دینار</div>
       <div class="big"><span id="out">—</span><span class="cur" id="outCur">IQD</span></div>
       <div class="words" id="words"></div>
-      <div class="eq">١ دۆلار = <b id="one">—</b> دینار · ١ ملیۆن دینار = <b id="mil">—</b> دۆلار</div>
-      <button class="copy" id="copy">لەبەرگرتنەوەی ئەنجام</button>
+      <div class="eq" data-th="eqIqd">١ دۆلار = <b id="one">—</b> دینار · ١ ملیۆن دینار = <b id="mil">—</b> دۆلار</div>
+      <button class="copy" id="copy" data-t="copy">لەبەرگرتنەوەی ئەنجام</button>
     </div>
   </div>
 
@@ -182,7 +187,7 @@ button:focus-visible,.tabs a:focus-visible{outline-color:var(--y)}
           <div class="inp"><input id="fxRate" inputmode="decimal" autocomplete="off" placeholder="0"><span id="fxRateUnit"></span></div>
           <p class="hint" id="fxHint"></p>
         </div>
-        <div class="seg" role="group" aria-label="ئاراستەی گۆڕین">
+        <div class="seg" role="group" data-ta="segAria" aria-label="ئاراستەی گۆڕین">
           <button id="fxMCur" aria-pressed="true"></button>
           <button id="fxMUsd" aria-pressed="false"></button>
         </div>
@@ -198,28 +203,92 @@ button:focus-visible,.tabs a:focus-visible{outline-color:var(--y)}
         <div class="words" id="fxWords"></div>
         <div class="eq" id="fxEq">—</div>
         <div class="btns">
-          <button class="copy" id="fxCopy">لەبەرگرتنەوەی ئەنجام</button>
-          <button class="send" id="fxSend">بیگۆڕە بۆ دینار</button>
+          <button class="copy" id="fxCopy" data-t="copy">لەبەرگرتنەوەی ئەنجام</button>
+          <button class="send" id="fxSend" data-t="send">بیگۆڕە بۆ دینار</button>
         </div>
       </div>
     </div>
     <details class="card guide">
-      <summary>فێرکاری — چۆن کار دەکات؟</summary>
+      <summary data-t="gSum">فێرکاری — چۆن کار دەکات؟</summary>
       <ol>
-        <li>نرخی ئەمڕۆی دراوەکە بەرامبەر دۆلار بنووسە.</li>
-        <li>ئاراستەکە هەڵبژێرە: دراوەکە ← دۆلار، یان دۆلار ← دراوەکە.</li>
-        <li>بڕەکە بنووسە — ئەنجامەکە ڕاستەوخۆ دەردەکەوێت.</li>
-        <li>ئەگەر پارەکە بە دینار دەدرێت، «بیگۆڕە بۆ دینار» دابگرە؛ دۆلارەکە دەچێتە پەڕەی دینار و دۆلار.</li>
+        <li data-t="g1">نرخی ئەمڕۆی دراوەکە بەرامبەر دۆلار بنووسە.</li>
+        <li data-t="g2">ئاراستەکە هەڵبژێرە: دراوەکە ← دۆلار، یان دۆلار ← دراوەکە.</li>
+        <li data-t="g3">بڕەکە بنووسە — ئەنجامەکە ڕاستەوخۆ دەردەکەوێت.</li>
+        <li data-t="g4">ئەگەر پارەکە بە دینار دەدرێت، «بیگۆڕە بۆ دینار» دابگرە؛ دۆلارەکە دەچێتە پەڕەی دینار و دۆلار.</li>
       </ol>
-      <div class="ex"><b>نموونە:</b> کەسێک ٣٠٠ ڕیالی دەوێت. نرخ: ١٠٠ دۆلار = ٣٧٥ ڕیال. ئەنجام: <b>٨٠ دۆلار</b>. پاشان «بیگۆڕە بۆ دینار» → ٨٠ دۆلار بە نرخی دیناری ئەمڕۆ.</div>
+      <div class="ex" data-th="gEx"><b>نموونە:</b> کەسێک ٣٠٠ ڕیالی دەوێت. نرخ: ١٠٠ دۆلار = ٣٧٥ ڕیال. ئەنجام: <b>٨٠ دۆلار</b>. پاشان «بیگۆڕە بۆ دینار» → ٨٠ دۆلار بە نرخی دیناری ئەمڕۆ.</div>
     </details>
   </div>
 
-  <p class="note">ئەم پەڕەیە نرخ لە ئینتەرنێتەوە ناهێنێت؛ هەموو ژمارەکان لەو نرخەوە دێن کە خۆت دەینووسیت.</p>
+  <p class="note" data-t="note">ئەم پەڕەیە نرخ لە ئینتەرنێتەوە ناهێنێت؛ هەموو ژمارەکان لەو نرخەوە دێن کە خۆت دەینووسیت.</p>
   </main>
   </div>
 </div>
 
+<script>
+/* ===== دوو زمان: کوردی (ckb) و عەرەبی (ar) ===== */
+const LANG={cur:(()=>{try{return localStorage.getItem('lang')==='ar'?'ar':'ckb'}catch(e){return 'ckb'}})(),hooks:[]};
+const TX={
+ckb:{
+ titleIqd:'ئاڵوگۆڕ — دینار و دۆلار',titleFx:n=>'ئاڵوگۆڕ — '+n+' و دۆلار',
+ subIqd:'حاسیبەی دینار و دۆلار — نرخی ئەمڕۆ بنووسە، پاشان بڕەکە — ئەنجام ڕاستەوخۆ دەردەکەوێت.',
+ subFx:n=>`حاسیبەی ${n} و دۆلار — نرخی ئەمڕۆ بنووسە، پاشان بڕەکە — ئەنجام ڕاستەوخۆ دەردەکەوێت.`,
+ themeAria:'گۆڕینی ڕەنگ',dark:'تاریک',light:'ڕووناک',langBtn:'عربي',langAria:'التبديل إلى العربية',
+ tabsAria:'دراوەکان',segAria:'ئاراستەی گۆڕین',iqdName:'دیناری عێراقی',
+ iqdTitle:'دیناری عێراقی ← دۆلار',rateLbl:'نرخی ١٠٠ دۆلار بە دینار',rateUnit:'دینار / $100',
+ rateHint:'نرخی بازاڕی ئەمڕۆ بنووسە (بۆ نموونە ١٤٢٬٥٠٠). نرخەکە لەسەر ئەم ئامێرە دەمێنێتەوە.',
+ mUsd:'دۆلار ← دینار',mIqd:'دینار ← دۆلار',amtUsd:'بڕی دۆلار',amtIqd:'بڕی دینار',
+ dinar:'دینار',dollar:'دۆلار',toIqd:'دەکاتە بە دینار',toUsd:'دەکاتە بە دۆلار',toCur:u=>'دەکاتە بە '+u,
+ eqIqd:'١ دۆلار = <b id="one">—</b> دینار · ١ ملیۆن دینار = <b id="mil">—</b> دۆلار',
+ copy:'لەبەرگرتنەوەی ئەنجام',copied:'لەبەرگیرایەوە ✓',copyFail:'نەتوانرا لەبەربگیرێتەوە',
+ rateIqdCopy:r=>`(نرخ: ${r} بۆ 100$)`,rateFxCopy:(r,u,strong)=>`(نرخ: ${r} ${strong?'$ بۆ 100 '+u:u+' بۆ 100$'})`,
+ mil:'ملیۆن',bil:'ملیار',th:'هەزار',cent:'سەنت',
+ fxHint:'نرخی بازاڕی ئەمڕۆ بنووسە. نرخی هەر دراوێک بە جیا لەسەر ئەم ئامێرە دەمێنێتەوە.',
+ fxTitle:n=>n+' ← دۆلار',fxRateStrong:u=>`نرخی ١٠٠ ${u} بە دۆلار`,fxRateWeak:u=>`نرخی ١٠٠ دۆلار بە ${u}`,
+ amtOf:n=>'بڕی '+n,send:'بیگۆڕە بۆ دینار',
+ gSum:'فێرکاری — چۆن کار دەکات؟',g1:'نرخی ئەمڕۆی دراوەکە بەرامبەر دۆلار بنووسە.',
+ g2:'ئاراستەکە هەڵبژێرە: دراوەکە ← دۆلار، یان دۆلار ← دراوەکە.',g3:'بڕەکە بنووسە — ئەنجامەکە ڕاستەوخۆ دەردەکەوێت.',
+ g4:'ئەگەر پارەکە بە دینار دەدرێت، «بیگۆڕە بۆ دینار» دابگرە؛ دۆلارەکە دەچێتە پەڕەی دینار و دۆلار.',
+ gEx:'<b>نموونە:</b> کەسێک ٣٠٠ ڕیالی دەوێت. نرخ: ١٠٠ دۆلار = ٣٧٥ ڕیال. ئەنجام: <b>٨٠ دۆلار</b>. پاشان «بیگۆڕە بۆ دینار» → ٨٠ دۆلار بە نرخی دیناری ئەمڕۆ.',
+ note:'ئەم پەڕەیە نرخ لە ئینتەرنێتەوە ناهێنێت؛ هەموو ژمارەکان لەو نرخەوە دێن کە خۆت دەینووسیت.',
+ cur:{EUR:['یۆرۆ','یۆرۆ'],GBP:['پاوەند','پاوەند'],TRY:['لیرەی تورکی','لیرە'],IRT:['تومەن','تومەن'],JOD:['دیناری ئوردونی','ئوردونی'],SAR:['ڕیالی سعودی','ڕیال'],AED:['دیرهەمی ئیماراتی','دیرهەم'],CHF:['فرانکی سویسری','فرانک'],NOK:['کرۆنی نەرویجی','کرۆن'],DKK:['کرۆنی دانیمارکی','کرۆن'],CAD:['دۆلاری کەنەدی','دۆلاری کەنەدی'],AUD:['دۆلاری ئوسترالی','دۆلاری ئوسترالی']}
+},
+ar:{
+ titleIqd:'ئاڵوگۆڕ — الدينار والدولار',titleFx:n=>'ئاڵوگۆڕ — '+n+' والدولار',
+ subIqd:'حاسبة الدينار والدولار — اكتب سعر اليوم، ثم المبلغ — تظهر النتيجة فوراً.',
+ subFx:n=>`حاسبة ${n} والدولار — اكتب سعر اليوم، ثم المبلغ — تظهر النتيجة فوراً.`,
+ themeAria:'تغيير المظهر',dark:'داكن',light:'فاتح',langBtn:'کوردی',langAria:'گۆڕین بۆ کوردی',
+ tabsAria:'العملات',segAria:'اتجاه التحويل',iqdName:'الدينار العراقي',
+ iqdTitle:'الدينار العراقي ← الدولار',rateLbl:'سعر ١٠٠ دولار بالدينار',rateUnit:'دينار / $100',
+ rateHint:'اكتب سعر السوق اليوم (مثلاً ١٤٢٬٥٠٠). يُحفظ السعر على هذا الجهاز.',
+ mUsd:'دولار ← دينار',mIqd:'دينار ← دولار',amtUsd:'مبلغ الدولار',amtIqd:'مبلغ الدينار',
+ dinar:'دينار',dollar:'دولار',toIqd:'يساوي بالدينار',toUsd:'يساوي بالدولار',toCur:u=>'يساوي بعملة '+u,
+ eqIqd:'١ دولار = <b id="one">—</b> دينار · مليون دينار = <b id="mil">—</b> دولار',
+ copy:'نسخ النتيجة',copied:'تم النسخ ✓',copyFail:'تعذّر النسخ',
+ rateIqdCopy:r=>`(السعر: ${r} لكل 100$)`,rateFxCopy:(r,u,strong)=>`(السعر: ${r} ${strong?'$ لكل 100 '+u:u+' لكل 100$'})`,
+ mil:'مليون',bil:'مليار',th:'ألف',cent:'سنت',
+ fxHint:'اكتب سعر السوق اليوم. يُحفظ سعر كل عملة على حدة على هذا الجهاز.',
+ fxTitle:n=>n+' ← الدولار',fxRateStrong:u=>`سعر ١٠٠ ${u} بالدولار`,fxRateWeak:u=>`كم ${u} لكل ١٠٠ دولار`,
+ amtOf:n=>'مبلغ '+n,send:'حوّله إلى دينار',
+ gSum:'شرح — كيف يعمل؟',g1:'اكتب سعر اليوم للعملة مقابل الدولار.',
+ g2:'اختر الاتجاه: العملة ← الدولار، أو الدولار ← العملة.',g3:'اكتب المبلغ — تظهر النتيجة فوراً.',
+ g4:'إذا كان الدفع بالدينار، اضغط «حوّله إلى دينار»؛ ينتقل مبلغ الدولار إلى صفحة الدينار والدولار.',
+ gEx:'<b>مثال:</b> شخص يريد ٣٠٠ ريال. السعر: ١٠٠ دولار = ٣٧٥ ريال. النتيجة: <b>٨٠ دولار</b>. ثم «حوّله إلى دينار» ← ٨٠ دولار بسعر الدينار اليوم.',
+ note:'هذه الصفحة لا تجلب الأسعار من الإنترنت؛ كل الأرقام تأتي من السعر الذي تكتبه أنت.',
+ cur:{EUR:['يورو','يورو'],GBP:['جنيه إسترليني','إسترليني'],TRY:['ليرة تركية','ليرة'],IRT:['تومان','تومان'],JOD:['دينار أردني','أردني'],SAR:['ريال سعودي','ريال'],AED:['درهم إماراتي','درهم'],CHF:['فرنك سويسري','فرنك'],NOK:['كرونة نرويجية','كرونة'],DKK:['كرونة دنماركية','كرونة'],CAD:['دولار كندي','دولار كندي'],AUD:['دولار أسترالي','دولار أسترالي']}
+}};
+const T=k=>TX[LANG.cur][k];
+function applyStatic(){
+  const d=TX[LANG.cur];document.documentElement.lang=LANG.cur;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);
+  document.querySelectorAll('[data-th]').forEach(e=>e.innerHTML=d[e.dataset.th]);
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',d[e.dataset.ta]));
+  document.getElementById('langLbl').textContent=d.langBtn;document.getElementById('lang').setAttribute('aria-label',d.langAria);
+}
+function setLang(l){LANG.cur=l;try{localStorage.setItem('lang',l)}catch(e){}applyStatic();LANG.hooks.forEach(f=>f())}
+applyStatic();
+document.getElementById('lang').addEventListener('click',()=>setLang(LANG.cur==='ar'?'ckb':'ar'));
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -230,7 +299,7 @@ const fmt=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFrac
 const H=s=>{const t=norm(s);if(!t)return 0n;const[a,b='']=t.split('.');return BigInt(a||'0')*100n+BigInt((b+'00').slice(0,2))};
 const divR=(n,d)=>(n*2n+d)/(2n*d); /* خڕکردنەوەی ستاندارد: ٠٫٥ و سەرەوە بۆ سەرەوە */
 const fmtC=c=>{const i=c/100n,f=c%100n;return BigInt(i).toLocaleString('en-US')+(f?'.'+String(f).padStart(2,'0'):'')};
-const wordsC=(c,u)=>{const i=Number(c/100n),f=c%100n;return (i?words(i)+' ':'0 ')+u+(f?' و '+f+' سەنت':'')};
+const wordsC=(c,u)=>{const i=Number(c/100n),f=c%100n;return (i?words(i)+' ':'0 ')+u+(f?' و '+f+' '+T('cent'):'')};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 function live(el){
@@ -246,21 +315,22 @@ function words(v){
   if(!v)return '';
   const parts=[];
   const b=Math.floor(v/1e9),m=Math.floor(v%1e9/1e6),k=Math.floor(v%1e6/1e3),r=Math.round(v%1e3);
-  if(b)parts.push(b+' ملیار');if(m)parts.push(m+' ملیۆن');if(k)parts.push(k+' هەزار');if(r)parts.push(r);
+  if(b)parts.push(b+' '+T('bil'));if(m)parts.push(m+' '+T('mil'));if(k)parts.push(k+' '+T('th'));if(r)parts.push(r);
   return parts.join(' و ');
 }
 
 let mode=store.get('dd_mode')||'usd';
 const chipSets={usd:[100,500,1000,5000,10000],iqd:[1e6,5e6,10e6,50e6,100e6]};
 
-function setMode(m){
+function setMode(m,keep){
   mode=m;store.set('dd_mode',m);
   $('mUsd').setAttribute('aria-pressed',m==='usd');$('mIqd').setAttribute('aria-pressed',m==='iqd');
-  $('amtLbl').textContent=m==='usd'?'بڕی دۆلار':'بڕی دینار';
-  $('amtCur').textContent=m==='usd'?'$':'دینار';
-  $('outLbl').textContent=m==='usd'?'دەکاتە بە دینار':'دەکاتە بە دۆلار';
+  $('amtLbl').textContent=m==='usd'?T('amtUsd'):T('amtIqd');
+  $('amtCur').textContent=m==='usd'?'$':T('dinar');
+  $('outLbl').textContent=m==='usd'?T('toIqd'):T('toUsd');
   $('outCur').textContent=m==='usd'?'IQD':'USD';
-  $('chips').innerHTML=chipSets[m].map(v=>`<button data-v="${v}">${m==='usd'?'$'+fmt(v):(v>=1e6?(v/1e6)+' ملیۆن':fmt(v))}</button>`).join('');
+  $('chips').innerHTML=chipSets[m].map(v=>`<button data-v="${v}">${m==='usd'?'$'+fmt(v):(v>=1e6?(v/1e6)+' '+T('mil'):fmt(v))}</button>`).join('');
+  if(keep){calc();return}
   $('amt').value='';calc();$('amt').focus({preventScroll:true});
 }
 
@@ -271,8 +341,8 @@ function calc(){
   const R=H($('rate').value),A=H($('amt').value);
   $('mil').textContent=R?fmtC(divR(1000000000000n,R)):'—';
   if(!rate||!amt){$('out').textContent='—';$('words').textContent='';return}
-  if(mode==='usd'){const r=divR(A*R,1000000n);$('out').textContent=BigInt(r).toLocaleString('en-US');$('words').textContent=(r?words(Number(r)):'0')+' دینار'}
-  else{const c=divR(A*10000n,R);$('out').textContent=fmtC(c);$('words').textContent=wordsC(c,'دۆلار')}
+  if(mode==='usd'){const r=divR(A*R,1000000n);$('out').textContent=BigInt(r).toLocaleString('en-US');$('words').textContent=(r?words(Number(r)):'0')+' '+T('dinar')}
+  else{const c=divR(A*10000n,R);$('out').textContent=fmtC(c);$('words').textContent=wordsC(c,T('dollar'))}
 }
 
 ['rate','amt'].forEach(id=>live($(id)));
@@ -283,13 +353,14 @@ $('mIqd').addEventListener('click',()=>setMode('iqd'));
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('amt').value=fmt(+b.dataset.v);calc()});
 $('copy').addEventListener('click',async()=>{
   const t=$('out').textContent;if(t==='—')return;
-  const txt=`${$('amt').value} ${mode==='usd'?'$':'دینار'} = ${t} ${mode==='usd'?'دینار':'$'} (نرخ: ${$('rate').value} بۆ 100$)`;
-  try{await navigator.clipboard.writeText(txt);$('copy').textContent='لەبەرگیرایەوە ✓'}catch(e){$('copy').textContent='نەتوانرا لەبەربگیرێتەوە'}
-  setTimeout(()=>$('copy').textContent='لەبەرگرتنەوەی ئەنجام',1600);
+  const txt=`${$('amt').value} ${mode==='usd'?'$':T('dinar')} = ${t} ${mode==='usd'?T('dinar'):'$'} ${T('rateIqdCopy')($('rate').value)}`;
+  try{await navigator.clipboard.writeText(txt);$('copy').textContent=T('copied')}catch(e){$('copy').textContent=T('copyFail')}
+  setTimeout(()=>$('copy').textContent=T('copy'),1600);
 });
 
 const r0=store.get('dd_rate');if(r0){$('rate').value=Number(r0.split('.')[0]).toLocaleString('en-US')+(r0.includes('.')?'.'+r0.split('.')[1]:'')}
 setMode(mode==='iqd'?'iqd':'usd');
+LANG.hooks.push(()=>setMode(mode,true));
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
@@ -303,7 +374,7 @@ const fmt=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFrac
 const H=s=>{const t=norm(s);if(!t)return 0n;const[a,b='']=t.split('.');return BigInt(a||'0')*100n+BigInt((b+'00').slice(0,2))};
 const divR=(n,d)=>(n*2n+d)/(2n*d); /* خڕکردنەوەی ستاندارد: ٠٫٥ و سەرەوە بۆ سەرەوە */
 const fmtC=c=>{const i=c/100n,f=c%100n;return BigInt(i).toLocaleString('en-US')+(f?'.'+String(f).padStart(2,'0'):'')};
-const wordsC=(c,u)=>{const i=Number(c/100n),f=c%100n;return (i?words(i)+' ':'0 ')+u+(f?' و '+f+' سەنت':'')};
+const wordsC=(c,u)=>{const i=Number(c/100n),f=c%100n;return (i?words(i)+' ':'0 ')+u+(f?' و '+f+' '+T('cent'):'')};
 const fmtR=v=>v>=100?fmt(v,v%1?2:0):fmt(v,v>=1?3:4).replace(/\.?0+$/,'');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const show=v=>{if(!v)return '';const[a,b]=v.split('.');return Number(a||0).toLocaleString('en-US')+(b!==undefined?'.'+b:'')};
@@ -319,7 +390,7 @@ function words(v){
   if(!v)return '';
   const parts=[];
   const b=Math.floor(v/1e9),m=Math.floor(v%1e9/1e6),k=Math.floor(v%1e6/1e3),r=Math.round(v%1e3);
-  if(b)parts.push(b+' ملیار');if(m)parts.push(m+' ملیۆن');if(k)parts.push(k+' هەزار');if(r)parts.push(r);
+  if(b)parts.push(b+' '+T('bil'));if(m)parts.push(m+' '+T('mil'));if(k)parts.push(k+' '+T('th'));if(r)parts.push(r);
   return parts.join(' و ');
 }
 
@@ -343,10 +414,11 @@ const CUR=[
   {c:'CAD',n:'دۆلاری کەنەدی',u:'دۆلاری کەنەدی',chips:[100,500,1000,5000]},
   {c:'AUD',n:'دۆلاری ئوسترالی',u:'دۆلاری ئوسترالی',chips:[100,500,1000,5000]}
 ];
-const short=v=>v>=1e6?(v/1e6)+' ملیۆن':fmt(v);
-const subIqd=$('sub').textContent;
-
-$('tabs').innerHTML=`<a href="#IQD">${fl('IQD')}<span class="nm">دیناری عێراقی</span><span class="cd">IQD</span></a>`+CUR.map(x=>`<a href="#${x.c}">${fl(x.c)}<span class="nm">${x.n}</span><span class="cd">${x.c}</span></a>`).join('');
+const short=v=>v>=1e6?(v/1e6)+' '+T('mil'):fmt(v);
+/* ناوی دراوەکان بە زمانی هەڵبژێردراو (TX.cur) */
+function names(){const m=T('cur');CUR.forEach(x=>{x.n=m[x.c][0];x.u=m[x.c][1]})}
+function tabs(){$('tabs').innerHTML=`<a href="#IQD">${fl('IQD')}<span class="nm">${T('iqdName')}</span><span class="cd">IQD</span></a>`+CUR.map(x=>`<a href="#${x.c}">${fl(x.c)}<span class="nm">${x.n}</span><span class="cd">${x.c}</span></a>`).join('')}
+names();tabs();
 
 let cur=null,lastUsd=0n,lastOut=0n,fxMode=store.get('fx_mode')==='usd'?'usd':'cur';
 const usdChips=[100,500,1000,5000,10000];
@@ -355,39 +427,39 @@ function setFxMode(m,keep){
   $('fxMCur').setAttribute('aria-pressed',m==='cur');$('fxMUsd').setAttribute('aria-pressed',m==='usd');
   if(!cur)return;
   const toUsd=m==='cur';
-  $('fxAmtLbl').textContent=toUsd?'بڕی '+cur.n:'بڕی دۆلار';
+  $('fxAmtLbl').textContent=toUsd?T('amtOf')(cur.n):T('amtUsd');
   $('fxAmtCur').textContent=toUsd?cur.u:'$';
-  $('fxOutLbl').textContent=toUsd?'دەکاتە بە دۆلار':'دەکاتە بە '+cur.u;
+  $('fxOutLbl').textContent=toUsd?T('toUsd'):T('toCur')(cur.u);
   $('fxOutCur').textContent=toUsd?'USD':(cur.c==='IRT'?'IRT':cur.c);
   $('fxChips').innerHTML=(toUsd?cur.chips:usdChips).map(v=>`<button data-v="${v}">${toUsd?short(v):'$'+fmt(v)}</button>`).join('');
   if(!keep)$('fxAmt').value='';
   calc();
 }
-function route(){
+function route(keep){
   const code=(location.hash||'').slice(1).toUpperCase();
   cur=CUR.find(x=>x.c===code)||null;
   document.querySelectorAll('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+(cur?cur.c:'IQD');if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const on=document.querySelector('#tabs a[aria-current]');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
   $('viewIqd').hidden=!!cur;$('viewFx').hidden=!cur;
-  if(!cur){$('sub').textContent=subIqd;document.title='ئاڵوگۆڕ — دینار و دۆلار';return}
-  document.title='ئاڵوگۆڕ — '+cur.n+' و دۆلار';
-  $('sub').textContent=`حاسیبەی ${cur.n} و دۆلار — نرخی ئەمڕۆ بنووسە، پاشان بڕەکە — ئەنجام ڕاستەوخۆ دەردەکەوێت.`;
+  if(!cur){$('sub').textContent=T('subIqd');document.title=T('titleIqd');return}
+  document.title=T('titleFx')(cur.n);
+  $('sub').textContent=T('subFx')(cur.n);
   $('fxFlag').innerHTML=FLAG[cur.c];
-  $('fxTitle').textContent=cur.n+' ← دۆلار';
-  $('fxRateLbl').textContent=cur.strong?`نرخی ١٠٠ ${cur.u} بە دۆلار`:`نرخی ١٠٠ دۆلار بە ${cur.u}`;
+  $('fxTitle').textContent=T('fxTitle')(cur.n);
+  $('fxRateLbl').textContent=cur.strong?T('fxRateStrong')(cur.u):T('fxRateWeak')(cur.u);
   $('fxRateUnit').textContent=cur.strong?`$ / ١٠٠ ${cur.u}`:`${cur.u} / $100`;
-  $('fxHint').textContent='نرخی بازاڕی ئەمڕۆ بنووسە. نرخی هەر دراوێک بە جیا لەسەر ئەم ئامێرە دەمێنێتەوە.';
-  $('fxRate').value=show(store.get('fx_'+cur.c+'_rate')||store.get('fx_'+cur.c+'_sell')||'');
-  $('fxMCur').textContent=cur.u+' ← دۆلار';
-  $('fxMUsd').textContent='دۆلار ← '+cur.u;
-  setFxMode(fxMode);
-  window.scrollTo(0,0);
+  $('fxHint').textContent=T('fxHint');
+  if(!keep)$('fxRate').value=show(store.get('fx_'+cur.c+'_rate')||store.get('fx_'+cur.c+'_sell')||'');
+  $('fxMCur').textContent=cur.u+' ← '+T('dollar');
+  $('fxMUsd').textContent=T('dollar')+' ← '+cur.u;
+  setFxMode(fxMode,keep);
+  if(!keep)window.scrollTo(0,0);
 }
 function calc(){
   if(!cur)return;
   const r=num($('fxRate').value),amt=num($('fxAmt').value);
   const usd1=r?(cur.strong?r/100:100/r):0;
-  $('fxEq').innerHTML=r?`١ ${cur.u} = <b>${fmtR(usd1)}</b> دۆلار · ١ دۆلار = <b>${fmtR(1/usd1)}</b> ${cur.u}`:'—';
+  $('fxEq').innerHTML=r?`١ ${cur.u} = <b>${fmtR(usd1)}</b> ${T('dollar')} · ١ ${T('dollar')} = <b>${fmtR(1/usd1)}</b> ${cur.u}`:'—';
   if(!r||!amt){lastUsd=0n;lastOut=0n;$('fxOut').textContent='—';$('fxWords').textContent='';return}
   const R=H($('fxRate').value),A=H($('fxAmt').value);
   /* بەهێز (یۆرۆ، پاوەند…): نرخ = دۆلار بۆ ١٠٠ دانە · لاواز: نرخ = دانە بۆ ١٠٠ دۆلار */
@@ -395,7 +467,7 @@ function calc(){
   lastOut=mul?divR(A*R,10000n):divR(A*10000n,R); /* بە سەنت */
   lastUsd=toUsd?lastOut:A;
   $('fxOut').textContent=fmtC(lastOut);
-  $('fxWords').textContent=toUsd?wordsC(lastOut,'دۆلار'):(lastOut/100n?words(Number(lastOut/100n)):'0')+' '+cur.u+(lastOut%100n?' و 0.'+String(lastOut%100n).padStart(2,'0'):'');
+  $('fxWords').textContent=toUsd?wordsC(lastOut,T('dollar')):(lastOut/100n?words(Number(lastOut/100n)):'0')+' '+cur.u+(lastOut%100n?' و 0.'+String(lastOut%100n).padStart(2,'0'):'');
 }
 ['fxRate','fxAmt'].forEach(id=>live($(id)));
 $('fxRate').addEventListener('input',()=>{if(cur)store.set('fx_'+cur.c+'_rate',norm($('fxRate').value));calc()});
@@ -406,9 +478,9 @@ $('fxChips').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('fxCopy').addEventListener('click',async()=>{
   if(!lastOut)return;
   const pair=fxMode==='cur'?`${$('fxAmt').value} ${cur.u} = ${fmtC(lastOut)} $`:`${$('fxAmt').value} $ = ${fmtC(lastOut)} ${cur.u}`;
-  const txt=`${pair} (نرخ: ${$('fxRate').value} ${cur.strong?'$ بۆ 100 '+cur.u:cur.u+' بۆ 100$'})`;
-  try{await navigator.clipboard.writeText(txt);$('fxCopy').textContent='لەبەرگیرایەوە ✓'}catch(e){$('fxCopy').textContent='نەتوانرا لەبەربگیرێتەوە'}
-  setTimeout(()=>$('fxCopy').textContent='لەبەرگرتنەوەی ئەنجام',1600);
+  const txt=`${pair} ${T('rateFxCopy')($('fxRate').value,cur.u,cur.strong)}`;
+  try{await navigator.clipboard.writeText(txt);$('fxCopy').textContent=T('copied')}catch(e){$('fxCopy').textContent=T('copyFail')}
+  setTimeout(()=>$('fxCopy').textContent=T('copy'),1600);
 });
 $('fxSend').addEventListener('click',()=>{
   if(!lastUsd)return;
@@ -417,17 +489,19 @@ $('fxSend').addEventListener('click',()=>{
   const m=$('mUsd');if(m.getAttribute('aria-pressed')!=='true')m.click();
   const a=$('amt');a.value=v;a.dispatchEvent(new Event('input'));a.focus({preventScroll:true});
 });
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>route());
 route();
+LANG.hooks.push(()=>{names();tabs();route(true)});
 }
 
 /* ڕووناک / تاریک */
 {
 const root=document.documentElement,btn=document.getElementById('theme'),lbl=document.getElementById('themeLbl'),meta=document.querySelector('meta[name=theme-color]');
 const cur=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-const paint=()=>{const d=cur()==='dark';root.dataset.theme=d?'dark':'light';lbl.textContent=d?'ڕووناک':'تاریک';meta.content=d?'#161616':'#f5f5f3'};
+const paint=()=>{const d=cur()==='dark';root.dataset.theme=d?'dark':'light';lbl.textContent=d?T('light'):T('dark');meta.content=d?'#161616':'#f5f5f3'};
 btn.addEventListener('click',()=>{root.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}paint()});
 paint();
+LANG.hooks.push(paint);
 }
 </script>
 </body>
